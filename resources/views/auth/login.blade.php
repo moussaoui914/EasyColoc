@@ -35,12 +35,14 @@
     </div>
 
     <!-- Card -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-7 space-y-4">
+    <form action="{{route('login')}}" method="POST">
+        @csrf
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-7 space-y-4">
 
       <!-- Email -->
       <div>
         <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Email</label>
-        <input type="email" required placeholder="vous@exemple.com"
+        <input name="email" type="email" required placeholder="vous@exemple.com"
           class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-900 placeholder-gray-300 focus:bg-white focus:border-primary focus:ring-2 focus:ring-orange-100 outline-none transition-all" />
       </div>
 
@@ -51,7 +53,7 @@
           <a href="#" class="text-xs text-primary hover:underline">Oublié ?</a>
         </div>
         <div class="relative">
-          <input type="password" id="pass" required placeholder="••••••••"
+          <input type="password" name="password" id="pass" required placeholder="••••••••"
             class="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-900 placeholder-gray-300 focus:bg-white focus:border-primary focus:ring-2 focus:ring-orange-100 outline-none transition-all" />
           <button type="button" onclick="togglePass()"
             class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
@@ -104,11 +106,13 @@
         </button>
       </div>
     </div>
+    </form>
+
 
     <!-- Bottom -->
     <p class="text-center text-sm text-gray-400 mt-5">
       Pas encore de compte ?
-      <a href="register.html" class="text-primary font-medium hover:underline ml-1">S'inscrire</a>
+      <a href="{{route('signup')}}" class="text-primary font-medium hover:underline ml-1">S'inscrire</a>
     </p>
 
   </div>

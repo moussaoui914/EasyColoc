@@ -34,19 +34,16 @@
       <p class="text-sm text-gray-400 mt-1">Créez votre compte gratuitement</p>
     </div>
 
-    <!-- Card -->
+    <form action="{{route('register')}}" method="POST">
+            @csrf
+            <!-- Card -->
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-7 space-y-4">
 
       <!-- First / Last name -->
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Prénom</label>
-          <input type="text" required placeholder="Jean"
-            class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-900 placeholder-gray-300 focus:bg-white focus:border-primary focus:ring-2 focus:ring-orange-100 outline-none transition-all" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Nom</label>
-          <input type="text" required placeholder="Dupont"
+          <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Name</label>
+          <input type="text" name="name" required placeholder="Jean"
             class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-900 placeholder-gray-300 focus:bg-white focus:border-primary focus:ring-2 focus:ring-orange-100 outline-none transition-all" />
         </div>
       </div>
@@ -54,7 +51,7 @@
       <!-- Email -->
       <div>
         <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Email</label>
-        <input type="email" required placeholder="vous@exemple.com"
+        <input name="email" type="email" required placeholder="vous@exemple.com"
           class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-900 placeholder-gray-300 focus:bg-white focus:border-primary focus:ring-2 focus:ring-orange-100 outline-none transition-all" />
       </div>
 
@@ -62,7 +59,7 @@
       <div>
         <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Mot de passe</label>
         <div class="relative">
-          <input type="password" id="pass" required placeholder="Min. 8 caractères"
+          <input type="password" name="password" id="pass" required placeholder="Min. 8 caractères"
             oninput="checkStrength(this.value)"
             class="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-900 placeholder-gray-300 focus:bg-white focus:border-primary focus:ring-2 focus:ring-orange-100 outline-none transition-all" />
           <button type="button" onclick="togglePass('pass','eye-pass')"
@@ -87,7 +84,7 @@
       <div>
         <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Confirmer le mot de passe</label>
         <div class="relative">
-          <input type="password" id="confirm" required placeholder="Répétez le mot de passe"
+          <input name="password_confirmation" type="password" id="confirm" required placeholder="Répétez le mot de passe"
             class="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-900 placeholder-gray-300 focus:bg-white focus:border-primary focus:ring-2 focus:ring-orange-100 outline-none transition-all" />
           <button type="button" onclick="togglePass('confirm','eye-confirm')"
             class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
@@ -100,14 +97,17 @@
         <p id="err" class="hidden text-xs text-red-500 mt-1.5">Les mots de passe ne correspondent pas.</p>
       </div>
 
+
+        @csrf
       <!-- Submit -->
-      <button onclick="handleRegister()" id="btn"
+      <button id="btn"
         class="w-full py-3 bg-primary hover:bg-primary-dark text-white text-sm font-semibold font-display rounded-xl transition-all shadow-sm hover:shadow-md active:scale-[0.99] flex items-center justify-center gap-2">
         <span>Créer mon compte</span>
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
         </svg>
       </button>
+    </form>
 
       <p class="text-center text-xs text-gray-400 leading-relaxed">
         En vous inscrivant, vous acceptez nos
@@ -116,10 +116,11 @@
       </p>
     </div>
 
+
     <!-- Bottom -->
     <p class="text-center text-sm text-gray-400 mt-5">
       Déjà un compte ?
-      <a href="login.html" class="text-primary font-medium hover:underline ml-1">Se connecter</a>
+      <a href="{{ route('login.show') }}" class="text-primary font-medium hover:underline ml-1">Se connecter</a>
     </p>
 
   </div>
